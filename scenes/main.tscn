@@ -1,0 +1,237 @@
+[gd_scene load_steps=12 format=3 uid="uid://bmain1scene"]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_manager"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="3_audio"]
+[ext_resource type="Script" path="res://scripts/player_visual.gd" id="4_visual"]
+[ext_resource type="Script" path="res://scripts/background.gd" id="5_bg"]
+[ext_resource type="Script" path="res://scripts/scoreboard.gd" id="6_scoreboard"]
+[ext_resource type="Script" path="res://scripts/leaderboard.gd" id="7_leaderboard"]
+[ext_resource type="Script" path="res://scripts/leaderboard_panel.gd" id="8_leaderboard_panel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(40, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(960, 60)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_manager")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("5_bg")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(480, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="ColorRect" type="ColorRect" parent="Ground"]
+color = Color(0.36, 0.68, 0.32, 1)
+offset_left = -480.0
+offset_top = -30.0
+offset_right = 480.0
+offset_bottom = 30.0
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(480, 300)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Visual" type="Node2D" parent="Player"]
+script = ExtResource("4_visual")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Shields" type="Node2D" parent="."]
+
+[node name="Magnets" type="Node2D" parent="."]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="Leaderboard" type="Node" parent="."]
+script = ExtResource("7_leaderboard")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CoinTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Scoreboard" type="Control" parent="HUD"]
+script = ExtResource("6_scoreboard")
+
+[node name="HintLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 482.0
+offset_right = 940.0
+offset_bottom = 536.0
+theme_override_font_sizes/font_size = 12
+text = "草原关：← → 移动 · ↑/空格 跳跃 · 踩蓝方块得分 · 3金币加血 · 每12敌出护盾 · 第3只小狼换成狼王Boss，击败即通关"
+
+[node name="AttemptsLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 122.0
+offset_right = 210.0
+offset_bottom = 154.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+text = "机会 ●●● (3/3)"
+horizontal_alignment = 0
+
+[node name="GameOverPanel" type="ColorRect" parent="HUD"]
+visible = false
+color = Color(0.04, 0.05, 0.10, 0.92)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -222.0
+offset_right = 285.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/GameOverPanel"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 550.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 34
+text = "游戏结束"
+horizontal_alignment = 1
+
+[node name="RankHintLabel" type="Label" parent="HUD/GameOverPanel"]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 550.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 17
+text = ""
+horizontal_alignment = 1
+
+[node name="LeaderboardPanel" type="Control" parent="HUD/GameOverPanel"]
+offset_left = 20.0
+offset_top = 92.0
+offset_right = 550.0
+offset_bottom = 348.0
+script = ExtResource("8_leaderboard_panel")
+
+[node name="FinalScoreLabel" type="Label" parent="HUD/GameOverPanel"]
+offset_left = 20.0
+offset_top = 350.0
+offset_right = 550.0
+offset_bottom = 380.0
+theme_override_font_sizes/font_size = 18
+text = "本局得分: 0"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="HUD/GameOverPanel"]
+offset_left = 20.0
+offset_top = 382.0
+offset_right = 550.0
+offset_bottom = 412.0
+theme_override_font_sizes/font_size = 16
+text = "按 R / 回车 / 空格 重新开始"
+horizontal_alignment = 1
+
+[node name="LevelClearPanel" type="ColorRect" parent="HUD"]
+visible = false
+color = Color(0.04, 0.14, 0.10, 0.92)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -120.0
+offset_right = 280.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/LevelClearPanel"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 540.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 38
+text = "🎉 第一关通关！"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="HUD/LevelClearPanel"]
+offset_left = 20.0
+offset_top = 80.0
+offset_right = 540.0
+offset_bottom = 116.0
+theme_override_font_sizes/font_size = 19
+text = "草原的狼王已被击败，你真棒！"
+horizontal_alignment = 1
+
+[node name="ClearScoreLabel" type="Label" parent="HUD/LevelClearPanel"]
+offset_left = 20.0
+offset_top = 126.0
+offset_right = 540.0
+offset_bottom = 160.0
+theme_override_font_sizes/font_size = 20
+text = "本关得分: 0"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="HUD/LevelClearPanel"]
+offset_left = 20.0
+offset_top = 176.0
+offset_right = 540.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 16
+text = "按 R / 回车 / 空格 再玩一次"
+horizontal_alignment = 1
+
+[node name="RetryPanel" type="ColorRect" parent="HUD"]
+visible = false
+color = Color(0.14, 0.05, 0.08, 0.92)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -100.0
+offset_right = 290.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="HUD/RetryPanel"]
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 560.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+text = "💔 本关失败，还有机会！"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="HUD/RetryPanel"]
+offset_left = 20.0
+offset_top = 66.0
+offset_right = 560.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 19
+text = "第 1 关「草原」· 剩余 2 次机会"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="HUD/RetryPanel"]
+offset_left = 20.0
+offset_top = 112.0
+offset_right = 560.0
+offset_bottom = 146.0
+theme_override_font_sizes/font_size = 15
+text = "按 空格 / 回车 重试本关 · 按 R 从头再玩"
+horizontal_alignment = 1

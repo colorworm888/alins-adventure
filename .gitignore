@@ -1,0 +1,12 @@
+# Godot 4 缓存与导入文件
+.godot/
+*.translation
+*.tmp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 导出临时文件
+export/
+builds/

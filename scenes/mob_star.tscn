@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mob_star.gd" id="1_mob_star"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mob_star"]
+size = Vector2(40, 40)
+
+[node name="Star" type="Area2D"]
+script = ExtResource("1_mob_star")
+sfx = "star"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mob_star")

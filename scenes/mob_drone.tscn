@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmobdrone"]
+
+[ext_resource type="Script" path="res://scripts/mob_drone.gd" id="1_mob_drone"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mob_drone"]
+size = Vector2(44, 44)
+
+[node name="Drone" type="Area2D"]
+script = ExtResource("1_mob_drone")
+sfx = "drone"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mob_drone")

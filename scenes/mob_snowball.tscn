@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mob_snowball.gd" id="1_mob_snowball"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mob_snowball"]
+size = Vector2(42, 42)
+
+[node name="Snowball" type="Area2D"]
+script = ExtResource("1_mob_snowball")
+sfx = "snowball"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mob_snowball")

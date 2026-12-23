@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#2b2f45"/>
+  <!-- 狐狸耳朵 -->
+  <path d="M34 52 L28 22 L54 40 Z" fill="#f29a3c"/>
+  <path d="M94 52 L100 22 L74 40 Z" fill="#f29a3c"/>
+  <path d="M37 46 L34 31 L47 41 Z" fill="#ffd9b0"/>
+  <path d="M91 46 L94 31 L81 41 Z" fill="#ffd9b0"/>
+  <!-- 脸 -->
+  <circle cx="64" cy="70" r="36" fill="#f29a3c"/>
+  <path d="M64 50 Q84 66 76 96 Q64 106 52 96 Q44 66 64 50 Z" fill="#fff2de"/>
+  <!-- 眼睛 -->
+  <circle cx="51" cy="68" r="5.5" fill="#3a2320"/>
+  <circle cx="77" cy="68" r="5.5" fill="#3a2320"/>
+  <circle cx="49.5" cy="66" r="1.8" fill="#fff"/>
+  <circle cx="75.5" cy="66" r="1.8" fill="#fff"/>
+  <!-- 腮红 -->
+  <circle cx="42" cy="80" r="5" fill="#ff8fa3" opacity="0.7"/>
+  <circle cx="86" cy="80" r="5" fill="#ff8fa3" opacity="0.7"/>
+  <!-- 鼻子与嘴 -->
+  <path d="M59 78 L69 78 L64 84 Z" fill="#3a2320"/>
+  <path d="M64 84 Q58 90 54 85 M64 84 Q70 90 74 85" stroke="#3a2320" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <!-- 粉色蝴蝶结 -->
+  <path d="M64 30 L48 22 L48 38 Z" fill="#ff5c8a"/>
+  <path d="M64 30 L80 22 L80 38 Z" fill="#ff5c8a"/>
+  <circle cx="64" cy="30" r="6" fill="#ff3d75"/>
+</svg>
