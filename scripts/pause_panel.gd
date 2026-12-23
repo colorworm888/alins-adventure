@@ -11,6 +11,7 @@ var _cursor: int = 0
 var _rects: Array[Rect2] = []
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_font = ThemeDB.fallback_font
 	_build_layout()

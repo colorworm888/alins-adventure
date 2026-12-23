@@ -19,6 +19,7 @@ var _hearts: Array[Dictionary] = []
 const DURATIONS: Array[float] = [5.0, 5.5, 5.5, 6.0, 99.0]
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	randomize()
 	_bgm = get_tree().get_first_node_in_group("bgm_manager")

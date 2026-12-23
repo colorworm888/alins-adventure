@@ -19,6 +19,7 @@ var _done: bool = false
 var _skipped: bool = false
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	randomize()
 	_bgm = get_tree().get_first_node_in_group("bgm_manager")

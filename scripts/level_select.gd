@@ -15,6 +15,7 @@ var _cards: Array[Rect2] = []
 var _back_rect: Rect2 = Rect2()
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	_selected = clampi(GameConfig.start_level, 0, GameConfig.level_count() - 1)
 	_cursor = _selected

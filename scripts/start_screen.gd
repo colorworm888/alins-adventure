@@ -23,6 +23,7 @@ var _start_rect: Rect2 = Rect2()
 var _lang_rect: Rect2 = Rect2(756.0, 14.0, 188.0, 30.0)
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_font = ThemeDB.fallback_font
 	# 从全局配置读回上次选择（从选关界面返回时保持一致）
 	difficulty = clampi(GameConfig.difficulty, 0, 2)

@@ -320,8 +320,12 @@ func _ready() -> void:
 	game_over_panel.hide()
 	level_clear_panel.hide()
 	retry_panel.hide()
+	# 自定义绘制的面板默认 mouse_filter=STOP 会吞掉点击，改为穿透以接收触屏点按
+	game_over_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	level_clear_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	retry_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_set_label_text(game_over_title_label, "游戏结束")
-	_set_label_text(game_over_restart_label, "按 R / 回车 / 空格 重新开始")
+	_set_label_text(game_over_restart_label, "按 R / 回车 / 空格 或点击屏幕 重新开始")
 	# 创建暂停面板（挂到 HUD，暂停时仍可交互）
 	pause_panel = PAUSE_PANEL_SCRIPT.new()
 	pause_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -528,7 +532,9 @@ func _on_boss_defeated() -> void:
 	_set_label_text(clear_score_label, "本关得分: %d    最高连击: x%d", [score, best_combo])
 	_set_label_text(clear_title_label, str(cfg["clear_title"]))
 	_set_label_text(clear_sub_label, str(cfg["clear_sub"]))
-	_set_label_text(clear_restart_label, str(cfg["clear_restart"]))
+	var clear_hint: String = I18n.t(str(cfg["clear_restart"]))
+	clear_hint += " (or tap to continue)" if I18n.is_en() else " · 或点击屏幕继续"
+	_set_label_text(clear_restart_label, clear_hint)
 	level_clear_panel.show()
 	# 全部通关：记录分数用于剧终彩蛋，并提交排行榜
 	if current_level == LEVELS.size() - 1:
@@ -688,7 +694,7 @@ func _on_player_died() -> void:
 		is_retry_pending = true
 		_set_label_text(retry_title_label, "💔 本关失败，还有机会！")
 		_set_label_text(retry_msg_label, "第 %d 关「%s」· 剩余 %d 次机会", [current_level + 1, _level_short_name(current_level), attempts_left])
-		_set_label_text(retry_hint_label, "按 空格 / 回车 重试本关（分数回到进关时）· 按 R 从头再玩")
+		_set_label_text(retry_hint_label, "按 空格 / 回车 或点击屏幕 重试本关（分数回到进关时）· 按 R 从头再玩")
 		retry_panel.show()
 		return
 
@@ -759,7 +765,7 @@ func _level_short_name(level: int) -> String:
 
 # ---- Esc 暂停流程 ----
 func _open_pause() -> void:
-	if get_tree().paused or pause_panel == null:
+	if get_tree().paused or pause_panel == null or is_game_over or is_level_clear or is_retry_pending:
 		return
 	get_tree().paused = true
 	pause_panel.open_pause()
@@ -801,29 +807,38 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not is_game_over and not is_level_clear and not is_retry_pending:
 			_open_pause()
 		return
-	# 死亡但还有机会：空格/回车重试当前关，R 从头再玩
+	# 死亡但还有机会：空格/回车或点击屏幕重试当前关，R 从头再玩
 	if is_retry_pending:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode == KEY_R:
 				reset_game()
 			elif event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
 				retry_level()
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			retry_level()
 		return
 	if is_game_over:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode == KEY_R or event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
 				reset_game()
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			reset_game()
 		return
 	if is_level_clear:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode == KEY_R:
 				reset_game()
 			elif event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
-				if current_level < LEVELS.size() - 1:
-					_start_transition()
-				else:
-					# 最后一关通关 → 播放剧终彩蛋动画
-					get_tree().change_scene_to_packed(ENDING_SCENE)
+				_advance_from_clear()
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_advance_from_clear()
+
+func _advance_from_clear() -> void:
+	if current_level < LEVELS.size() - 1:
+		_start_transition()
+	else:
+		# 最后一关通关 → 播放剧终彩蛋动画
+		get_tree().change_scene_to_packed(ENDING_SCENE)
 
 # 播放关卡过渡动画，结束后再真正进入下一关
 func _start_transition() -> void:
